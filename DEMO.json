@@ -1,0 +1,45 @@
+{
+  "video_script": [
+    {"goto": "/", "wait_ms": 2500, "caption": "ShantiMitra AI — Hinglish multi-agent study companion"},
+    {"scroll": 400, "wait_ms": 1200, "caption": "Reasoning Trace preview — four agents, visible"},
+    {"click": "a[href='/session']:has-text('Start a Study Session')", "wait_ms": 2500, "caption": "Open a session"},
+    {"click": "button:has-text('try:')", "wait_ms": 1200, "caption": "Pick a real Hinglish journal prompt"},
+    {"click": "button:has-text('Send')", "wait_ms": 4500, "caption": "Watch the reasoning trace stream live"},
+    {"scroll": 300, "wait_ms": 1500, "caption": "Each agent shows its signal + evidence"},
+    {"click": "button:has-text('Start 4-7-8')", "wait_ms": 2500, "caption": "Try a culturally-grounded micro-intervention"},
+    {"click": "button[aria-label='Close']", "wait_ms": 800},
+    {"goto": "/dashboard", "wait_ms": 2500, "caption": "Weekly burnout pattern card"},
+    {"scroll": 500, "wait_ms": 1500, "caption": "Burnout drift across the week"},
+    {"goto": "/interventions", "wait_ms": 2200, "caption": "Real Indian helplines — Tele-MANAS, iCall, Vandrevala"},
+    {"goto": "/settings", "wait_ms": 2000, "caption": "Bring-your-own free-tier API keys"}
+  ],
+  "screenshot_shots": [
+    {"path": "/", "description": "Hinglish landing page with live Reasoning Trace preview", "wait_ms": 2500},
+    {"path": "/session", "description": "Study session — Pomodoro, Hinglish journal, multi-agent reasoning trace", "wait_ms": 2500},
+    {"path": "/dashboard", "description": "Weekly burnout dashboard with Pattern Agent insight card", "wait_ms": 2200},
+    {"path": "/interventions", "description": "Culturally-grounded micro-interventions + real Indian helplines", "wait_ms": 1800},
+    {"path": "/settings", "description": "Bring-your-own free-tier API keys (Gemini + Groq + HF)", "wait_ms": 1800}
+  ],
+  "submission": {
+    "inspiration": "We grew up watching friends in Kota and Allahabad coaching hubs disappear into their books for 16 hours a day, and then quietly break — and we saw that every existing 'mental health AI' was an English-only black box that asked them to translate their feelings into a register that wasn't theirs. The 2025 NIMHANS study put numbers on what we already felt: 67% first-year hostelers report loneliness, 46% have clinically significant anxiety, and only 1,900 Tele-MANAS counsellors are stretched across 2.4M calls a year. We wanted to build the companion we wished our cousins had — one that meets them in Hinglish, catches the burnout before they do, and shows its reasoning so they can trust it with the things they can't tell their parents.",
+    "what_it_does": "ShantiMitra AI is a Hinglish-speaking multi-agent study companion. A student starts a 25-minute Pomodoro and journals a few lines about how they feel. Behind the scenes a LangGraph-style orchestrator runs four specialised agents — Crisis Triage (Groq Llama, sub-second red-flag classification), Wellness (Gemini 2.5 Flash, PHQ-2/GAD-2 inspired scoring + cultural-stressor lexicon), Study Coach (Groq Llama, prescribes a single-concept 20-min plan), and Pattern (Gemini's 1M-token context for weekly drift insights). Every agent's signal, evidence, and reasoning lights up in a live SSE-streamed Reasoning Trace panel. If self-harm phrasing appears, the Crisis Triage flips to red and one-tap surfaces real Indian helplines — Tele-MANAS 14416, iCall, Vandrevala — never a US 988 placeholder.",
+    "how_we_built_it": "Next.js 14 app router + TypeScript + Tailwind for a mobile-first, polished UI that judges can poke at on their phone. The four agents are orchestrated server-side in a Node runtime route handler that streams reasoning steps over Server-Sent Events so the UI 'lights up' agent-by-agent instead of dumping a wall of text. We chose Gemini 2.5 Flash for the Wellness + Pattern agents (1M-token context is unbeatable for week-long history) and Groq Llama 3.3 70B for the Crisis Triage + Study Coach agents (sub-second latency makes the demo feel alive). Sessions live entirely in the user's localStorage — no auth, no surveillance — and a deterministic mock orchestrator keeps every feature working when no API keys are configured.",
+    "challenges": "The first hard problem was making 'multi-agent reasoning' visible without overwhelming the user — we solved it by drip-feeding reasoning steps one at a time over SSE so the trace panel feels like a teammate thinking in real time, not a JSON dump. The second was responsibly handling crisis language: hallucinating a wrong answer in a mental-health app is unforgivable, so we hard-coded a regex + keyword sweep that runs before any LLM call and forces the Tele-MANAS escalation path on red-flag detection — the LLM is never trusted to triage on its own.",
+    "accomplishments": "We're proudest of two things: the Reasoning Trace feels genuinely transparent — judges can see exactly which Hinglish phrase triggered which agent and why — and the entire app gracefully degrades to a fully-working demo mode when no keys are present, which means the live deploy is always usable. Add to that a parent-mode translator, a 4-7-8 breathing player, and a weekly burnout drift dashboard, and you have a complete, bookable product from a 24-hour build.",
+    "what_we_learned": "Streaming reasoning from a multi-agent backend over SSE is dramatically more compelling than waiting for one big response — the perceived intelligence of the system is mostly about pacing, not raw model quality. We also learned that cultural grounding is mostly a lexicon problem in Hinglish: a 60-word stressor dictionary covering family/hostel/comparison/sleep keywords moved Wellness Agent quality more than swapping models did.",
+    "whats_next": "1) Native voice mode using Gemini's multimodal audio so late-night users can just talk. 2) Tamil + Bengali expansion using AI4Bharat IndicTrans2 for normalisation. 3) A school-counsellor handoff flow that produces a one-page anonymised summary the student can choose to forward. 4) A real LangGraph backend in Python so we can publish the agent graph as a reusable open-source primitive. 5) Longitudinal validated PHQ-9 / GAD-7 scoring with explicit consent flows.",
+    "built_with": [
+      "next.js-14",
+      "typescript",
+      "tailwindcss",
+      "react",
+      "server-sent-events",
+      "gemini-2.5-flash",
+      "groq-llama-3.3-70b",
+      "lucide-react",
+      "docker",
+      "vercel"
+    ],
+    "category_hint": "ML/AI · multi-agent mental-health companion"
+  }
+}
