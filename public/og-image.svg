@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11111c"/>
+      <stop offset="100%" stop-color="#0b0b14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8347ff"/>
+      <stop offset="100%" stop-color="#ff8a4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="80" y="220" font-family="Inter,system-ui,sans-serif" font-size="80" font-weight="700" fill="#f4f4f7">Exam ki tension?</text>
+  <text x="80" y="320" font-family="Inter,system-ui,sans-serif" font-size="80" font-weight="700" fill="url(#accent)">Baat karo, patterns dekho.</text>
+  <text x="80" y="400" font-family="Inter,system-ui,sans-serif" font-size="28" fill="#b9b9c8">ShantiMitra AI · Hinglish multi-agent study companion</text>
+  <text x="80" y="500" font-family="Inter,system-ui,sans-serif" font-size="22" fill="#7c7c92">Catches your burnout before you do  and shows its reasoning every step.</text>
+</svg>

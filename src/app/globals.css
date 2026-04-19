@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #0b0b14;
+  color: #f4f4f7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(149, 109, 255, 0.4);
+  color: #fff;
+}
+
+/* Subtle aurora gradient used as page background */
+.bg-aurora {
+  background:
+    radial-gradient(80% 50% at 10% 0%, rgba(131, 71, 255, 0.18) 0%, transparent 60%),
+    radial-gradient(60% 60% at 90% 10%, rgba(255, 138, 76, 0.12) 0%, transparent 60%),
+    radial-gradient(60% 60% at 50% 90%, rgba(52, 211, 158, 0.1) 0%, transparent 60%),
+    #0b0b14;
+}
+
+/* Hinglish-aware typography helper */
+.text-hinglish {
+  font-feature-settings: "ss01" on, "cv11" on;
+  letter-spacing: -0.005em;
+}
+
+/* Scrollbars */
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(149, 109, 255, 0.25);
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Tape-style underline used for the brand */
+.tape-underline {
+  background-image: linear-gradient(transparent 60%, rgba(131, 71, 255, 0.45) 60%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Soft card */
+.surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%), #161624;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.surface-hover:hover {
+  border-color: rgba(149, 109, 255, 0.35);
+  background: linear-gradient(180deg, rgba(131, 71, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%), #161624;
+}
+
+.divider {
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  height: 1px;
+}
+
+/* Reasoning trace agent badges */
+.dot-pulse::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
